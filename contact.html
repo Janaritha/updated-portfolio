@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Janaritha S</title>
+<meta name="description" content="Get in touch with Janaritha S.">
+<meta name="theme-color" content="#f4f1ea">
+<script>
+  /* decide before first paint: theme, first-visit loader, or incoming page transition */
+  (function () {
+    var d = document.documentElement, s, t;
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    d.setAttribute('data-theme', t);
+    try { s = window.sessionStorage; } catch (e) {}
+    var visited = s && s.getItem('visited'), incoming = s && s.getItem('pt-to');
+    if (incoming) d.classList.add('pt-incoming');
+    if (visited || incoming) d.classList.add('no-loader'); else d.classList.add('loading-lock');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="page-contact ">
+
+<!-- ============ FIRST-VISIT LOADER ============ -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-panels"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="loader-inner">
+    <div class="loader-name">
+      <span style="--i:0">J</span><span style="--i:1">a</span><span style="--i:2">n</span><span style="--i:3">a</span><span style="--i:4">r</span><span style="--i:5">i</span><span style="--i:6">t</span><span style="--i:7">h</span><span style="--i:8">a</span><span class="gap"></span><span style="--i:9"><em>S</em></span>
+      <svg class="loader-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+    </div>
+    <p class="loader-sub">AI / ML &nbsp;&middot;&nbsp; Data &nbsp;&middot;&nbsp; Full Stack</p>
+  </div>
+  <div class="loader-foot">
+    <p class="loader-status"><i></i>Loading portfolio</p>
+    <div class="loader-count"><span id="loaderCount">0</span><sup>%</sup></div>
+  </div>
+  <div class="loader-bar"><span id="loaderBar"></span></div>
+</div>
+
+<!-- ============ PAGE TRANSITION ============ -->
+<div class="pt" aria-hidden="true">
+  <div class="pt-bg"></div>
+  <div class="pt-label">
+    <span class="pt-mask"><span class="pt-num" id="ptNum"></span></span>
+    <span class="pt-mask"><span class="pt-text" id="ptText"></span></span>
+    <span class="pt-line"></span>
+  </div>
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="logo">Janaritha <em>S.</em></a>
+  <ul class="nav-links">
+    <li><a href="about.html"><span class="roll"><span>About</span><span aria-hidden="true">About</span></span></a></li>
+    <li><a href="work.html"><span class="roll"><span>Work</span><span aria-hidden="true">Work</span></span></a></li>
+    <li><a href="experience.html"><span class="roll"><span>Experience</span><span aria-hidden="true">Experience</span></span></a></li>
+    <li><a href="skills.html"><span class="roll"><span>Skills</span><span aria-hidden="true">Skills</span></span></a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch theme" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <mask id="ttMask"><rect x="-6" y="-6" width="36" height="36" fill="#fff"/><circle class="tt-cut" cx="18" cy="7" r="7" fill="#000"/></mask>
+        <circle class="tt-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#ttMask)"/>
+        <g class="tt-rays" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <line x1="12" y1="1.5" x2="12" y2="3.5"/><line x1="12" y1="20.5" x2="12" y2="22.5"/>
+          <line x1="1.5" y1="12" x2="3.5" y2="12"/><line x1="20.5" y1="12" x2="22.5" y2="12"/>
+          <line x1="4.6" y1="4.6" x2="6" y2="6"/><line x1="18" y1="18" x2="19.4" y2="19.4"/>
+          <line x1="4.6" y1="19.4" x2="6" y2="18"/><line x1="18" y1="6" x2="19.4" y2="4.6"/>
+        </g>
+      </svg>
+    </button>
+    <a href="contact.html" class="btn btn-dark btn-sm magnetic nav-cta">Let's talk <span class="arr">&rarr;</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="menu" id="menu" aria-hidden="true">
+  <ul>
+    <li><a href="index.html"><small>01</small>Home</a></li>
+    <li><a href="about.html"><small>02</small>About</a></li>
+    <li><a href="work.html"><small>03</small>Work</a></li>
+    <li><a href="experience.html"><small>04</small>Experience</a></li>
+    <li><a href="skills.html"><small>05</small>Skills</a></li>
+    <li><a href="contact.html" aria-current="page"><small>06</small>Contact</a></li>
+  </ul>
+  <div class="menu-foot">
+    <a href="mailto:janarithasenthilkumar@gmail.com">janarithasenthilkumar@gmail.com</a>
+    <a href="https://www.linkedin.com/in/janaritha-senthilkumar-a4502b291" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+    <a href="https://github.com/Janaritha" target="_blank" rel="noopener">GitHub &#8599;</a>
+  </div>
+</div>
+
+<div class="page">
+
+  <div class="contact-glow"></div>
+  <header class="page-head">
+    <div class="page-meta fade d1"><span>(06/06)</span><span>Contact</span></div>
+    <h1 class="page-title split">Let&rsquo;s build something <em>meaningful.</em></h1>
+    <p class="page-intro fade d3">Open to internships and entry-level roles in data science, AI/ML and full-stack development.</p>
+  </header>
+  <main class="block">
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <span class="label">Email</span>
+        <a href="mailto:janarithasenthilkumar@gmail.com" class="mail">janarithasenthilkumar@gmail.com <span class="circ">&rarr;</span></a>
+      </div>
+      <div class="contact-card reveal">
+        <span class="label">Elsewhere</span>
+        <div class="socials">
+          <a href="https://www.linkedin.com/in/janaritha-senthilkumar-a4502b291" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+          <a href="https://github.com/Janaritha" target="_blank" rel="noopener">GitHub &#8599;</a>
+          <a href="https://github.com/janarithahomeideas" target="_blank" rel="noopener">GitHub &middot; Home Ideas &#8599;</a>
+        </div>
+      </div>
+      <div class="contact-card reveal">
+        <span class="label">Location</span>
+        <p>Tiruppur, Tamil Nadu &middot; <b id="clock">--:--</b> IST</p>
+      </div>
+      <div class="contact-card reveal">
+        <span class="label">Studying</span>
+        <p>B.E. Computer Science Engineering, Kumaraguru College of Technology (2023&ndash;2027)</p>
+      </div>
+    </div>
+  </main>
+
+<footer class="next">
+  <div class="next-label"><span>Start again</span><span>(01/06)</span></div>
+  <a href="index.html" class="next-link"><span class="roll"><span>Back to start</span><span aria-hidden="true">Back to start</span></span><span class="next-arrow">&rarr;</span></a>
+  <div class="footer-bar">
+    <span>&copy; 2026 Janaritha S</span>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/janaritha-senthilkumar-a4502b291" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Janaritha" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:janarithasenthilkumar@gmail.com">Email</a>
+    </div>
+    <a href="#">Back to top &uarr;</a>
+  </div>
+</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
