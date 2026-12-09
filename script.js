@@ -228,13 +228,6 @@
       );
     }).catch(() => {});
   });
-  // follow the system setting until the visitor picks a theme themselves
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', e => {
-    let saved = null;
-    try { saved = localStorage.getItem('theme'); } catch (err) {}
-    if (!saved) { root.dataset.theme = e.matches ? 'dark' : 'light'; syncToggle(); }
-  });
-
   /* ---------- 8. Cursor, magnetic buttons, 3D tilt ---------- */
   if (finePointer && !reduce) {
     const dot = document.getElementById('cursorDot');

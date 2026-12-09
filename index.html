@@ -11,7 +11,7 @@
   (function () {
     var d = document.documentElement, s, t;
     try { t = localStorage.getItem('theme'); } catch (e) {}
-    if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    if (t !== 'light' && t !== 'dark') t = 'light'; /* light design by default; dark only when chosen */
     d.setAttribute('data-theme', t);
     try { s = window.sessionStorage; } catch (e) {}
     var visited = s && s.getItem('visited'), incoming = s && s.getItem('pt-to');
